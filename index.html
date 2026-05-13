@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funny Interactive Site 😂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        body.romantic-bg {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+        }
+
+        body.gay-bg {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .emoji-container {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: bounce 0.6s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            color: #333;
+            margin: 20px 0;
+            font-size: 32px;
+        }
+
+        p {
+            color: #666;
+            font-size: 18px;
+            margin: 20px 0;
+            min-height: 40px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-girl {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        .btn-girl:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-boy {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+        }
+
+        .btn-boy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #00d084, #00a86b);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 208, 132, 0.4);
+        }
+
+        .btn-option {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            margin-top: 20px;
+        }
+
+        .btn-restart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(240, 147, 251, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .floating-emoji {
+            position: fixed;
+            pointer-events: none;
+            font-size: 50px;
+            animation: float-up 2s ease-out forwards;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) translateX(100px) scale(0);
+            }
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Screen 1: Gender Selection -->
+        <div class="screen active" id="screen1">
+            <div class="emoji-container">🌟</div>
+            <h1>Welcome Friend! 😊</h1>
+            <p>Tell us something about yourself!</p>
+            <div class="button-group">
+                <button class="btn-girl" onclick="selectGirl()">♀️ Girl</button>
+                <button class="btn-boy" onclick="selectBoy()">♂️ Boy</button>
+            </div>
+        </div>
+
+        <!-- Screen 2: Girl -->
+        <div class="screen" id="screen2">
+            <div class="emoji-container">💗</div>
+            <h1>Awww!</h1>
+            <p>You are So lovely wanna be my darling?</p>
+            <div class="button-group">
+                <button class="btn-yes" onclick="girlYes()">Yes Yes!</button>
+                <button class="btn-yes" onclick="girlYes()" style="background: linear-gradient(135deg, #ffd700, #ffed4e); color: #333;">YES!! 💕</button>
+                <button class="btn-yes" onclick="girlYes()" style="background: linear-gradient(135deg, #ff69b4, #ffb6c1); color: white;">YESSS!!! 😍</button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Boy -->
+        <div class="screen" id="screen3">
+            <div class="emoji-container">😂</div>
+            <h1>Interesting...</h1>
+            <p>Why are you gay?</p>
+            <div class="button-group">
+                <button class="btn-option" onclick="boyAnswer()">I'm Gay, I'm a gay Gay not a Guy, I'm a man</button>
+            </div>
+        </div>
+
+        <!-- Screen 4: Final -->
+        <div class="screen" id="screen4">
+            <div class="emoji-container" id="finalEmoji">🎉</div>
+            <h1 id="finalText">Amazing!</h1>
+            <p id="finalMessage">You're awesome!</p>
+            <button class="btn-restart" onclick="restart()">🔄 Start Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Load sounds
+        const sounds = {
+            romantic: new Audio('https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/Romanticviolin_sound_effectmusic____romantic__soundeffects__violin.mp3/Romanticviolin_sound_effectmusic____romantic__soundeffects__violin.mp3.mp3'),
+            redGirl: new Audio('data:audio/mp3;base64,SUQzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='),
+            gayEcho: new Audio('data:audio/mp3;base64,SUQzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='),
+            yesYes: new Audio('data:audio/mp3;base64,SUQzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='),
+            plankton: new Audio('data:audio/mp3;base64,SUQzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='),
+            soFunny: new Audio('data:audio/mp3;base64,SUQzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='),
+            allHail: new Audio('data:audio/mp3;base64,SUQzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='),
+            whyGay: new Audio('data:audio/mp3;base64,SUQzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=')
+        };
+
+        function playSound(soundName) {
+            try {
+                const audio = new Audio();
+                if (soundName === 'romantic') {
+                    audio.src = './romanticviolin_sound_effectmusic____romantic__soundeffects__violin.mp3';
+                } else if (soundName === 'yesYes') {
+                    audio.src = './Yes_Yes_Yes_-_Sound_Effect.mp3';
+                } else if (soundName === 'plankton') {
+                    audio.src = './Plankton_Aughhhhh_-_Funny_MEME_Sound_Effect.mp3';
+                } else if (soundName === 'gayEcho') {
+                    audio.src = './Gay_Echo_sound_effect.mp3';
+                } else if (soundName === 'whyGay') {
+                    audio.src = './Why_Are_You_Gay_Full_-_Sound_Effect.mp3';
+                } else if (soundName === 'allHail') {
+                    audio.src = './ALL_HAIL_JENNA_ORTEGA__Our_new_favourite_Scream_Queen___xmovie__jennaortega__wednesdaynetflix.mp3';
+                } else if (soundName === 'soFunny') {
+                    audio.src = './So_funny_-_Sound_Effect.mp3';
+                }
+                audio.play().catch(e => console.log('Sound play error:', e));
+            } catch(e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function createFloatingEmoji(emoji, event) {
+            const div = document.createElement('div');
+            div.className = 'floating-emoji';
+            div.textContent = emoji;
+            div.style.left = (event.clientX || Math.random() * window.innerWidth) + 'px';
+            div.style.top = (event.clientY || Math.random() * window.innerHeight) + 'px';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 2000);
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function selectGirl() {
+            document.body.classList.add('romantic-bg');
+            playSound('romantic');
+            showScreen('screen2');
+            createFloatingEmoji('💗', event);
+        }
+
+        function selectBoy() {
+            document.body.classList.add('gay-bg');
+            playSound('plankton');
+            showScreen('screen3');
+            createFloatingEmoji('😂', event);
+        }
+
+        function girlYes() {
+            playSound('yesYes');
+            createFloatingEmoji('💕', event);
+            
+            // Update final screen for girl
+            document.getElementById('finalEmoji').textContent = '💗✨';
+            document.getElementById('finalText').textContent = 'Yes! I love you! 💕';
+            document.getElementById('finalMessage').textContent = 'You\'re my favorite! 😍';
+            
+            showScreen('screen4');
+        }
+
+        function boyAnswer() {
+            playSound('gayEcho');
+            createFloatingEmoji('💀', event);
+            
+            // Update final screen for boy
+            document.getElementById('finalEmoji').textContent = '💀✨';
+            document.getElementById('finalText').textContent = 'Yes I\'m gay';
+            document.getElementById('finalMessage').textContent = 'I\'m Gay, I\'m a gay Gay not a Guy, I\'m a man! 🎉';
+            
+            showScreen('screen4');
+        }
+
+        function restart() {
+            document.body.classList.remove('romantic-bg', 'gay-bg');
+            showScreen('screen1');
+            createFloatingEmoji('🔄', event);
+        }
+
+        // Easter egg: Click counter
+        let clickCount = 0;
+        document.addEventListener('click', () => {
+            clickCount++;
+            if (clickCount % 5 === 0) {
+                createFloatingEmoji(['😂', '💀', '🎉', '✨', '🌟'][Math.floor(Math.random() * 5)], event);
+                playSound(['yesYes', 'soFunny'][Math.floor(Math.random() * 2)]);
+            }
+        });
+    </script>
+</body>
+</html>
